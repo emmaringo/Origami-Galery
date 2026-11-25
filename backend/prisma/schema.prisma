@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Origami {
+  id            Int      @id @default(autoincrement())
+  nombre        String
+  categoria     String
+  dificultad    String
+  material      String
+  descripcion   String
+  imagenUrl     String?
+  tutorialSlug  String?
+  tiempoMinutos Int      @default(10)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  pasos         Paso[]
+}
+
+model Paso {
+  id          Int     @id @default(autoincrement())
+  origamiId   Int
+  numero      Int
+  titulo      String
+  descripcion String
+  imagenUrl   String?
+
+  origami     Origami @relation(fields: [origamiId], references: [id], onDelete: Cascade)
+
+  @@unique([origamiId, numero])
+}
