@@ -3,3 +3,12 @@ node_modules
 .env
 
 /src/generated/prisma
+
+# Respaldos locales para migración
+prisma/dev.db*
+prisma/export-pre-deploy.json
+
+# Respaldos locales de configuración
+.env.sqlite.backup
+*.prisma.backup
+prisma.config.ts.backup

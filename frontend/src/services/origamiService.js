@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api/origamis";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api/origamis";
 
 // Obtener todos los origamis
 export const obtenerOrigamis = async () => {
